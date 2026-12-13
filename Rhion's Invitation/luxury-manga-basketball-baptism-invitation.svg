@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="5in" height="7in" viewBox="0 0 1500 2100">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1">
+      <stop stop-color="#10131b"/>
+      <stop offset=".43" stop-color="#202535"/>
+      <stop offset=".72" stop-color="#8f302e"/>
+      <stop offset="1" stop-color="#f6eee0"/>
+    </linearGradient>
+    <radialGradient id="arenaLight" cx=".51" cy=".35" r=".56">
+      <stop stop-color="#fff5d5" stop-opacity=".85"/>
+      <stop offset=".25" stop-color="#f8dca0" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#f8dca0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff0bf"/>
+      <stop offset=".28" stop-color="#bb8435"/>
+      <stop offset=".54" stop-color="#fff1ba"/>
+      <stop offset=".78" stop-color="#9d6725"/>
+      <stop offset="1" stop-color="#f7dfa1"/>
+    </linearGradient>
+    <linearGradient id="red" x2="0" y2="1">
+      <stop stop-color="#d94a42"/>
+      <stop offset="1" stop-color="#771f28"/>
+    </linearGradient>
+    <linearGradient id="photo" x2="0" y2="1">
+      <stop stop-color="#eaf3f7"/>
+      <stop offset="1" stop-color="#bccbd3"/>
+    </linearGradient>
+    <pattern id="halftone" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2" fill="#fff" opacity=".17"/>
+      <circle cx="13" cy="13" r="2" fill="#fff" opacity=".17"/>
+    </pattern>
+    <pattern id="floorGrain" width="140" height="48" patternUnits="userSpaceOnUse">
+      <path d="M0 10h140M0 36h140" stroke="#fff4df" stroke-opacity=".16" stroke-width="2"/>
+      <path d="M24 0v48m68-48v48" stroke="#582c24" stroke-opacity=".12" stroke-width="2"/>
+    </pattern>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="13" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <clipPath id="heroClip"><path d="M410 630H1090L1050 1058H450Z"/></clipPath>
+    <g id="dove" fill="#fffdf5" stroke="#dfd0ad" stroke-width="2">
+      <path d="M0 23c18-12 37-10 55-2 12-8 22-18 31-33 5 22 0 36-11 47 22-5 39-1 54 11-27 4-48 14-67 31-19-4-34-12-47-26L-4 58 8 38z"/>
+      <path d="M40 20C36 0 22-12 3-20c29 5 50 18 61 39-6 12-12 20-21 28z"/>
+      <circle cx="67" cy="16" r="2" fill="#9d773e" stroke="none"/>
+    </g>
+  </defs>
+
+  <rect width="1500" height="2100" fill="url(#bg)"/>
+  <rect width="1500" height="1130" fill="url(#arenaLight)"/>
+
+  <!-- Original manga-inspired arena and perspective -->
+  <path d="M0 495 230 345l158 175 190-310 176 270 230-325 143 313 190-123 183 165v455H0Z" fill="#101620" opacity=".42"/>
+  <path d="M0 520 230 370m30 155 140-170m35 160 185-292m25 293 170-250m48 270 224-310m-12 309 140-210m-5 226 185-136" stroke="#fff7e2" stroke-opacity=".25" stroke-width="4"/>
+  <g fill="#fff5da" opacity=".86">
+    <path d="M100 462h72l-11 9h-50zm150 26h54l-9 9h-37zm103-25h67l-10 9h-48zm183-82h52l-9 9h-35zm180 44h67l-10 9h-47zm195-62h52l-10 9h-34zm185 75h62l-10 9h-43zm188-38h58l-9 9h-40z"/>
+  </g>
+  <path d="M0 830Q750 710 1500 830V1070H0Z" fill="#121821" opacity=".74"/>
+  <g fill="#080d15" opacity=".92">
+    <path d="M0 795h1500v95H0z"/>
+    <path d="M30 794v-44l13 0 6 44m35 0v-58l13 0 5 58m42 0v-38l13 0 5 38m56 0v-70l13 0 5 70m40 0v-47l13 0 4 47m55 0v-63l13 0 5 63m67 0v-42l13 0 5 42m68 0v-72l13 0 5 72m78 0v-53l13 0 4 53m70 0v-66l13 0 5 66m61 0v-43l13 0 4 43m79 0v-73l13 0 5 73m58 0v-48l13 0 5 48m62 0v-64l13 0 4 64m72 0v-40l13 0 4 40"/>
+  </g>
+  <g fill="#fff5d7" opacity=".82">
+    <circle cx="112" cy="778" r="4"/><circle cx="292" cy="780" r="5"/>
+    <circle cx="523" cy="777" r="4"/><circle cx="751" cy="774" r="5"/>
+    <circle cx="987" cy="776" r="4"/><circle cx="1270" cy="778" r="5"/>
+  </g>
+  <path d="M100 0 550 840M300 0l365 840M1200 0 920 840M1430 0l-420 840" stroke="#fff1cf" stroke-opacity=".12" stroke-width="18"/>
+  <path d="M100 0 550 840M300 0l365 840M1200 0 920 840M1430 0l-420 840" stroke="#fff4d8" stroke-opacity=".55" stroke-width="3"/>
+
+  <!-- Baptism light and cross -->
+  <g filter="url(#glow)" opacity=".86">
+    <path d="M750 180v158M703 227h94" stroke="#fff9e8" stroke-width="13" stroke-linecap="round"/>
+  </g>
+  <path d="M750 180v158M703 227h94" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+  <use href="#dove" transform="translate(210 276) scale(.7)"/>
+  <use href="#dove" transform="translate(1280 280) scale(-.7 .7)"/>
+
+  <!-- Red-and-gold championship banner -->
+  <path d="M160 270h1180l-38 78 38 78H160l38-78z" fill="#181a20" stroke="url(#gold)" stroke-width="4"/>
+  <path d="M182 289h1136l-24 59 24 59H182l24-59z" fill="url(#red)" opacity=".94"/>
+  <text x="750" y="341" text-anchor="middle" fill="#fff5df" font-family="Georgia,serif" font-size="24" letter-spacing="7">A LITTLE CHAMPION'S SPECIAL DAY</text>
+  <text x="750" y="377" text-anchor="middle" fill="#f3d48f" font-family="Georgia,serif" font-size="16" letter-spacing="5">FAITH  ·  FAMILY  ·  BIG DREAMS</text>
+
+  <!-- Main title block -->
+  <text x="750" y="475" text-anchor="middle" fill="#fffaf0" font-family="Georgia,serif" font-size="38" letter-spacing="3">THE BAPTISM OF</text>
+  <text x="750" y="530" text-anchor="middle" fill="#fffaf0" font-family="Georgia,serif" font-size="48" font-weight="bold" letter-spacing="2">RHION DWAYNE BAUTISTA</text>
+  <text x="750" y="582" text-anchor="middle" fill="#f1d290" font-family="Georgia,serif" font-size="29" font-style="italic">Future MVP, Blessed by God</text>
+
+  <!-- Photo frame hero: replace with Rhion's photo -->
+  <path d="M385 610h730l-44 480H429z" fill="#10141c" stroke="url(#gold)" stroke-width="8"/>
+  <path d="M410 630H1090L1050 1058H450Z" fill="url(#photo)"/>
+  <g clip-path="url(#heroClip)">
+    <rect x="410" y="630" width="680" height="430" fill="url(#halftone)"/>
+    <path d="M410 960 730 675l93 94 117-134 150 148v275H410Z" fill="#d7e2e5" opacity=".52"/>
+    <path d="M420 805l450-160m-70 450 445-195m-650 214 244-158" stroke="#fff" stroke-opacity=".7" stroke-width="12"/>
+    <path d="M474 678h136m346 0h90M456 1015h112m400 0h66" stroke="#b53a37" stroke-width="8" opacity=".7"/>
+    <circle cx="750" cy="790" r="62" fill="#fff" fill-opacity=".72"/>
+    <path d="M612 1030q19-158 138-158t138 158" fill="#fff" fill-opacity=".72"/>
+  </g>
+  <path d="M424 646h144m364 0h141M444 1042h132m370 0h131" stroke="#fff6de" stroke-width="3" opacity=".9"/>
+  <rect x="565" y="964" width="370" height="54" rx="8" fill="#121821" fill-opacity=".91" stroke="url(#gold)" stroke-width="2"/>
+  <text x="750" y="1000" text-anchor="middle" fill="#f8e4b7" font-family="Georgia,serif" font-size="18" letter-spacing="4">RHION'S ROOKIE CARD</text>
+  <text x="750" y="1067" text-anchor="middle" fill="#fff6df" font-family="Georgia,serif" font-size="16" letter-spacing="4">ADD MAIN BABY PHOTO</text>
+
+  <!-- Hoop, scoreboard, jersey insignia -->
+  <g opacity=".95" transform="translate(190 0)">
+    <path d="M1010 728h170v91" fill="none" stroke="#f8f2e5" stroke-width="10"/>
+    <path d="M1050 821h187" stroke="url(#gold)" stroke-width="11" stroke-linecap="round"/>
+    <path d="m1060 832 12 70 17-52 15 62 16-65 17 64 16-61 16 53 12-71" fill="none" stroke="#fff8e8" stroke-width="3"/>
+    <path d="M1092 819q-36-30-71-4m203 3q34-30 65-3" fill="none" stroke="#4d8063" stroke-width="5"/>
+    <g fill="#fffaf0" stroke="#d6c291" stroke-width="2">
+      <circle cx="1020" cy="811" r="13"/><circle cx="1044" cy="793" r="12"/>
+      <circle cx="1256" cy="792" r="12"/><circle cx="1279" cy="811" r="13"/>
+    </g>
+    <path d="M1080 478h150v112h-150z" fill="#10141c" stroke="url(#gold)" stroke-width="4"/>
+    <text x="1155" y="523" text-anchor="middle" fill="#f4d68f" font-family="Georgia,serif" font-size="15" letter-spacing="2">BLESSED</text>
+    <text x="1155" y="564" text-anchor="middle" fill="#fff8e8" font-family="Georgia,serif" font-size="32">08</text>
+  </g>
+
+  <!-- Hardwood court and graphic movement -->
+  <path d="M0 1090Q750 1000 1500 1090V2100H0Z" fill="#bc714a"/>
+  <path d="M0 1090Q750 1000 1500 1090V2100H0Z" fill="url(#floorGrain)"/>
+  <path d="M0 1090Q750 1000 1500 1090" fill="none" stroke="url(#gold)" stroke-width="5"/>
+  <path d="M0 1245Q750 1175 1500 1245M0 1690Q750 1640 1500 1690" fill="none" stroke="#f7ead0" stroke-width="3" opacity=".55"/>
+  <path d="M750 1085v1015M280 1110q190 320 0 990m940-990q-190 320 0 990" fill="none" stroke="#f8e7c8" stroke-width="3" opacity=".36"/>
+  <g stroke="#fff2d6" stroke-opacity=".72" stroke-width="8">
+    <path d="M80 690 360 760M1420 660l-260 88M90 965l290-38M1410 935l-285 28"/>
+  </g>
+  <path d="M0 1120 342 1330M0 1260 300 1390M1500 1115l-300 220m300-90-280 150" stroke="#f4d18e" stroke-width="5" opacity=".52"/>
+
+  <!-- Basketball centerpiece -->
+  <ellipse cx="750" cy="1518" rx="198" ry="43" fill="#141820" opacity=".28" filter="url(#shadow)"/>
+  <circle cx="750" cy="1472" r="173" fill="url(#red)" stroke="url(#gold)" stroke-width="9"/>
+  <g fill="none" stroke="#f7d27e" stroke-width="6">
+    <path d="M577 1472h346M750 1299c-67 47-100 105-100 173s33 126 100 173M750 1299c67 47 100 105 100 173s-33 126-100 173"/>
+  </g>
+  <path d="M659 1350q41-34 91-37" fill="none" stroke="#fff0c4" stroke-width="9" stroke-linecap="round" opacity=".55"/>
+
+  <!-- Trading-card photo spaces -->
+  <g>
+    <path d="M166 1350h255l-14 324H180z" fill="#121821" stroke="url(#gold)" stroke-width="6"/>
+    <path d="M185 1370h217l-12 239H195z" fill="url(#photo)"/>
+    <path d="M185 1370h217l-12 239H195z" fill="url(#halftone)"/>
+    <path d="M202 1581q9-100 91-100t91 100" fill="#fff" fill-opacity=".58"/>
+    <circle cx="293" cy="1448" r="36" fill="#fff" fill-opacity=".58"/>
+    <text x="292" y="1647" text-anchor="middle" fill="#f4dcaa" font-family="Georgia,serif" font-size="16" letter-spacing="3">PHOTO 02</text>
+
+    <path d="M1079 1350h255l-14 324h-227z" fill="#121821" stroke="url(#gold)" stroke-width="6"/>
+    <path d="M1098 1370h217l-12 239h-195z" fill="url(#photo)"/>
+    <path d="M1098 1370h217l-12 239h-195z" fill="url(#halftone)"/>
+    <path d="M1115 1581q9-100 91-100t91 100" fill="#fff" fill-opacity=".58"/>
+    <circle cx="1206" cy="1448" r="36" fill="#fff" fill-opacity=".58"/>
+    <text x="1206" y="1647" text-anchor="middle" fill="#f4dcaa" font-family="Georgia,serif" font-size="16" letter-spacing="3">PHOTO 03</text>
+  </g>
+
+  <!-- Decorative confetti and flowers -->
+  <g fill="url(#gold)">
+    <path d="m272 1050 11 22-11 22-11-22zM1220 1095l8 17-8 17-8-17z"/>
+    <path d="m451 1230 7 14-7 14-7-14zM1024 1265l9 18-9 18-9-18z"/>
+    <circle cx="325" cy="1145" r="5"/><circle cx="1170" cy="1186" r="5"/>
+    <circle cx="511" cy="1190" r="4"/><circle cx="973" cy="1138" r="4"/>
+  </g>
+  <g fill="#fffaf1" stroke="#d7c79d" stroke-width="2">
+    <circle cx="205" cy="1775" r="13"/><circle cx="227" cy="1775" r="13"/><circle cx="216" cy="1756" r="13"/>
+    <circle cx="1290" cy="1780" r="13"/><circle cx="1312" cy="1780" r="13"/><circle cx="1301" cy="1761" r="13"/>
+  </g>
+  <g fill="#d4ae63"><circle cx="216" cy="1774" r="6"/><circle cx="1301" cy="1779" r="6"/></g>
+
+  <!-- Closing information -->
+  <rect x="277" y="1742" width="946" height="235" rx="18" fill="#fffaf0" fill-opacity=".9" stroke="url(#gold)" stroke-width="4"/>
+  <text x="750" y="1810" text-anchor="middle" fill="#8f302e" font-family="Georgia,serif" font-size="27" font-style="italic">MVP of God's Team</text>
+  <text x="750" y="1860" text-anchor="middle" fill="#202535" font-family="Georgia,serif" font-size="18" letter-spacing="4">BLESSED BEYOND MEASURE</text>
+  <path d="M510 1890h480" stroke="url(#gold)" stroke-width="2"/>
+  <text x="750" y="1930" text-anchor="middle" fill="#202535" font-family="Georgia,serif" font-size="19" letter-spacing="3">DATE  ·  TIME  ·  CHURCH</text>
+  <text x="750" y="2008" text-anchor="middle" fill="#fff7e6" font-family="Georgia,serif" font-size="15" letter-spacing="5">FAITH  ·  FAMILY  ·  DREAMS</text>
+
+  <!-- Foil frame -->
+  <rect x="42" y="42" width="1416" height="2016" rx="24" fill="none" stroke="url(#gold)" stroke-width="4"/>
+  <rect x="60" y="60" width="1380" height="1980" rx="19" fill="none" stroke="#fff5da" stroke-opacity=".48" stroke-width="1.5"/>
+</svg>

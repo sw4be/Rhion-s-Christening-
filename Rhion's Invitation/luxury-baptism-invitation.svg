@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="5in" height="7in" viewBox="0 0 1500 2100">
+  <defs>
+    <linearGradient id="background" x2="0" y2="1">
+      <stop stop-color="#081b3c"/>
+      <stop offset=".48" stop-color="#183d73"/>
+      <stop offset=".76" stop-color="#6889b2"/>
+      <stop offset="1" stop-color="#f2e7d0"/>
+    </linearGradient>
+    <radialGradient id="heavenGlow" cx=".5" cy=".29" r=".63">
+      <stop stop-color="#fff9e7" stop-opacity=".96"/>
+      <stop offset=".22" stop-color="#f6e5bb" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#f6e5bb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff3c6"/>
+      <stop offset=".22" stop-color="#c9943b"/>
+      <stop offset=".48" stop-color="#fff0b0"/>
+      <stop offset=".74" stop-color="#b77b22"/>
+      <stop offset="1" stop-color="#f7dfa0"/>
+    </linearGradient>
+    <linearGradient id="ball" x1=".18" y1=".08" x2=".82" y2=".94">
+      <stop stop-color="#f8a94b"/>
+      <stop offset=".28" stop-color="#d8752d"/>
+      <stop offset=".62" stop-color="#a94220"/>
+      <stop offset="1" stop-color="#682b24"/>
+    </linearGradient>
+    <linearGradient id="floor" x2="0" y2="1">
+      <stop stop-color="#f5eee1" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#f6f0e5" stop-opacity=".92"/>
+    </linearGradient>
+    <pattern id="marble" width="170" height="120" patternUnits="userSpaceOnUse">
+      <path d="M-20 92C35 73 38 116 96 81S154 70 195 31M27-10C48 23 67 15 91 0" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+      <path d="M6 105c28-9 37-30 65-34" fill="none" stroke="#c79b57" stroke-opacity=".3" stroke-width="1.5"/>
+    </pattern>
+    <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="13" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="ballShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <clipPath id="ballClip"><circle cx="750" cy="1175" r="290"/></clipPath>
+    <g id="dove" fill="#fffdf5" stroke="#d7cba9" stroke-width="2">
+      <path d="M0 24c20-12 36-10 54-3 13-7 25-18 34-32 4 22-1 35-12 46 21-4 38-1 54 11-27 4-47 13-67 31-19-4-34-12-47-26L-4 58l12-20z"/>
+      <path d="M39 20c-4-20-18-32-37-40 29 5 51 18 61 39-5 12-11 20-20 28z"/>
+      <circle cx="67" cy="16" r="2" fill="#9d773e" stroke="none"/>
+    </g>
+    <g id="flower" fill="#fffdf6" stroke="#d9c99f" stroke-width="2">
+      <ellipse cx="0" cy="-16" rx="8" ry="15"/>
+      <ellipse cx="0" cy="-16" rx="8" ry="15" transform="rotate(60)"/>
+      <ellipse cx="0" cy="-16" rx="8" ry="15" transform="rotate(120)"/>
+      <ellipse cx="0" cy="-16" rx="8" ry="15" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-16" rx="8" ry="15" transform="rotate(240)"/>
+      <ellipse cx="0" cy="-16" rx="8" ry="15" transform="rotate(300)"/>
+      <circle r="5" fill="#d9ad61" stroke="none"/>
+    </g>
+  </defs>
+
+  <!-- Heavenly arena -->
+  <rect width="1500" height="2100" fill="url(#background)"/>
+  <rect width="1500" height="1340" fill="url(#heavenGlow)"/>
+  <path d="M0 615Q750 70 1500 615V1110H0Z" fill="#081a38" opacity=".27"/>
+  <path d="M110 660Q750 180 1390 660V1000H110Z" fill="none" stroke="url(#gold)" stroke-width="5" opacity=".66"/>
+  <path d="M190 690Q750 275 1310 690V997H190Z" fill="none" stroke="#fff5da" stroke-width="2" opacity=".48"/>
+  <path d="M278 744Q750 384 1222 744V985H278Z" fill="none" stroke="url(#gold)" stroke-width="2" opacity=".45"/>
+  <g stroke="#f8e6bd" stroke-width="3" opacity=".33">
+    <path d="M250 570v380M390 475v480M535 395v535M965 395v535M1110 475v480M1250 570v380"/>
+  </g>
+  <g fill="#fff1cd" opacity=".64">
+    <circle cx="270" cy="615" r="7"/><circle cx="420" cy="520" r="6"/>
+    <circle cx="565" cy="430" r="5"/><circle cx="935" cy="430" r="5"/>
+    <circle cx="1080" cy="520" r="6"/><circle cx="1230" cy="615" r="7"/>
+  </g>
+
+  <!-- Sacred light, cross, and doves -->
+  <g filter="url(#softGlow)" opacity=".88">
+    <path d="M751 300v178M699 352h104" stroke="#fff8e4" stroke-width="13" stroke-linecap="round"/>
+  </g>
+  <path d="M751 300v178M699 352h104" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+  <g opacity=".95">
+    <use href="#dove" transform="translate(255 360) scale(.8)"/>
+    <use href="#dove" transform="translate(1135 375) scale(-.78 .78)"/>
+  </g>
+  <g fill="#fff5d8" filter="url(#softGlow)">
+    <circle cx="205" cy="480" r="4"/><circle cx="1290" cy="465" r="5"/>
+    <circle cx="350" cy="285" r="3"/><circle cx="1050" cy="278" r="4"/>
+    <circle cx="570" cy="510" r="3"/><circle cx="940" cy="535" r="3"/>
+  </g>
+
+  <!-- Fine double-frame -->
+  <rect x="48" y="48" width="1404" height="2004" rx="28" fill="none" stroke="url(#gold)" stroke-width="4"/>
+  <rect x="68" y="68" width="1364" height="1964" rx="22" fill="none" stroke="#fff5dc" stroke-opacity=".55" stroke-width="1.5"/>
+  <g fill="url(#gold)">
+    <path d="M82 220h80v4h-76v76h-4zM1418 220h-80v4h76v76h4z"/>
+    <path d="M82 1880h80v-4h-76v-76h-4zM1418 1880h-80v-4h76v-76h4z"/>
+  </g>
+
+  <!-- Invitation typography -->
+  <text x="750" y="163" text-anchor="middle" fill="#f3d89e" font-family="Georgia,serif" font-size="24" letter-spacing="8">A LITTLE MVP BLESSED BY GOD</text>
+  <path d="M498 190h155m194 0h155" stroke="url(#gold)" stroke-width="2"/>
+  <path d="M738 190l12-8 12 8-12 8z" fill="url(#gold)"/>
+  <text x="750" y="258" text-anchor="middle" fill="#fffaf0" font-family="Georgia,serif" font-size="27" letter-spacing="5">WITH JOY IN OUR HEARTS</text>
+  <text x="750" y="321" text-anchor="middle" fill="#fffaf0" font-family="Georgia,serif" font-size="38" letter-spacing="1">JOIN US TO CELEBRATE THE BAPTISM OF</text>
+
+  <!-- Refined hoop and floral garland -->
+  <g opacity=".92">
+    <path d="M918 662h217v117" fill="none" stroke="#f8f2e5" stroke-width="12"/>
+    <path d="M1135 779h178" stroke="url(#gold)" stroke-width="13" stroke-linecap="round"/>
+    <path d="M1145 790l16 81 15-61 16 70 15-72 17 74 16-70 16 60 14-80" fill="none" stroke="#fff8e8" stroke-width="3" opacity=".9"/>
+    <path d="M1180 778q-50-35-87-3m205 3q38-32 73-3" fill="none" stroke="#497b61" stroke-width="6"/>
+    <use href="#flower" transform="translate(1090 774) scale(1.05)"/>
+    <use href="#flower" transform="translate(1122 756) scale(.82)"/>
+    <use href="#flower" transform="translate(1268 758) scale(.92)"/>
+    <use href="#flower" transform="translate(1302 778) scale(1.12)"/>
+    <path d="M1110 806q-13 30-28 43m220-41q18 29 30 39" fill="none" stroke="url(#gold)" stroke-width="5"/>
+    <path d="M1080 849l9 23 10-23m232-3l10 23 9-24" fill="none" stroke="#d6b36e" stroke-width="4"/>
+  </g>
+
+  <!-- Court floor -->
+  <path d="M0 1335Q750 1190 1500 1335V2100H0Z" fill="url(#floor)"/>
+  <path d="M0 1335Q750 1190 1500 1335" fill="none" stroke="url(#gold)" stroke-width="4" opacity=".8"/>
+  <path d="M0 1450Q750 1330 1500 1450M0 1690Q750 1600 1500 1690" fill="none" stroke="#fff" stroke-width="3" opacity=".58"/>
+  <path d="M750 1345v755M265 1390q160 290 0 710M1235 1390q-160 290 0 710" fill="none" stroke="#bd965a" stroke-width="3" opacity=".35"/>
+  <path d="M0 1335Q750 1190 1500 1335V2100H0Z" fill="url(#marble)" opacity=".7"/>
+  <ellipse cx="750" cy="1495" rx="350" ry="75" fill="#171c2a" opacity=".24" filter="url(#ballShadow)"/>
+
+  <!-- Gold-accented basketball centerpiece -->
+  <circle cx="750" cy="1175" r="300" fill="#57291d" opacity=".32" transform="translate(0 18)"/>
+  <circle cx="750" cy="1175" r="290" fill="url(#ball)" stroke="url(#gold)" stroke-width="12"/>
+  <g clip-path="url(#ballClip)" fill="none" stroke="#f2c774" stroke-width="8" opacity=".94">
+    <path d="M452 1175h596"/>
+    <path d="M750 885c-102 75-154 176-154 290s52 215 154 290"/>
+    <path d="M750 885c102 75 154 176 154 290s-52 215-154 290"/>
+    <path d="M491 1022q259 116 518 0M491 1328q259-116 518 0"/>
+  </g>
+  <circle cx="750" cy="1175" r="259" fill="none" stroke="#fff0c4" stroke-width="2" opacity=".4"/>
+  <path d="M560 1000q88-79 180-81" fill="none" stroke="#ffd99b" stroke-width="11" opacity=".42" stroke-linecap="round"/>
+  <rect x="473" y="1088" width="554" height="174" rx="18" fill="#102b55" fill-opacity=".85" stroke="url(#gold)" stroke-width="4"/>
+  <text x="750" y="1155" text-anchor="middle" fill="#fff9e9" font-family="Georgia,serif" font-size="43" font-style="italic">Rhion Dwayne</text>
+  <text x="750" y="1210" text-anchor="middle" fill="#f4d28a" font-family="Georgia,serif" font-size="48" font-style="italic">Bautista</text>
+  <path d="M633 1232h234" stroke="url(#gold)" stroke-width="2"/>
+  <path d="M740 1232l10-7 10 7-10 7z" fill="url(#gold)"/>
+
+  <!-- Floating gold particles -->
+  <g fill="#ffe5a7" filter="url(#softGlow)">
+    <circle cx="355" cy="920" r="4"/><circle cx="1090" cy="1010" r="5"/>
+    <circle cx="382" cy="1270" r="3"/><circle cx="1115" cy="1320" r="4"/>
+    <circle cx="475" cy="810" r="3"/><circle cx="1000" cy="885" r="3"/>
+    <circle cx="310" cy="1110" r="3"/><circle cx="1195" cy="1155" r="3"/>
+  </g>
+
+  <!-- Closing copy and event-detail placeholders -->
+  <text x="750" y="1605" text-anchor="middle" fill="#10294f" font-family="Georgia,serif" font-size="32" font-style="italic">A day of grace, faith &amp; love</text>
+  <text x="750" y="1660" text-anchor="middle" fill="#18375e" font-family="Georgia,serif" font-size="21" letter-spacing="3">AS HE BEGINS HIS JOURNEY OF FAITH</text>
+  <path d="M440 1710h620" stroke="url(#gold)" stroke-width="2"/>
+  <path d="M738 1710l12-8 12 8-12 8z" fill="url(#gold)"/>
+  <text x="750" y="1780" text-anchor="middle" fill="#18375e" font-family="Georgia,serif" font-size="22" letter-spacing="4">DATE  ·  TIME  ·  CHURCH</text>
+  <text x="750" y="1850" text-anchor="middle" fill="#18375e" font-family="Georgia,serif" font-size="23" font-style="italic">With love, we invite you to share this blessed day</text>
+  <text x="750" y="1967" text-anchor="middle" fill="#936d35" font-family="Georgia,serif" font-size="17" letter-spacing="5">FAITH  •  FAMILY  •  CELEBRATION</text>
+</svg>
