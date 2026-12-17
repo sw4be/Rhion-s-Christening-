@@ -5,12 +5,13 @@ const eventDetails = {
   date: "2027-01-31T09:30:00+08:00",
   time: "9:30 AM",
   church: "Our Lady of Fatima Parish",
-  address: "Our Lady of Fatima Parish",
+  address: "Bacood, Manila",
+  mapPlaceName: "Our Lady of Fatima Parish - Bacood",
+  mapUrl: "https://maps.app.goo.gl/HKNGB1onc69GvXRB8",
+  mapEmbedUrl: "https://maps.google.com/maps?q=14.591832,121.0196412&z=16&output=embed",
+  mapCoordinates: "14.591832 N | 121.0196412 E",
   reception: "Bacood, Brgy. 623, Makisig Street",
-  receptionTime: "12:30 PM",
-  parents: [],
-  godparents: [],
-  specialGuests: []
+  receptionTime: "12:30 PM"
 };
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -129,12 +130,42 @@ function updateMusicButtons() {
   });
 }
 
+function removeAutoplayFallback() {
+  document.removeEventListener("pointerdown", startMusicAfterInteraction);
+  document.removeEventListener("keydown", startMusicAfterInteraction);
+}
+
+let musicStartPending = false;
+async function startMusic() {
+  if (musicIsPlaying || musicStartPending) return;
+  musicStartPending = true;
+  try {
+    await christeningMusic.play();
+    musicIsPlaying = true;
+    updateMusicButtons();
+    musicStatus.textContent = "Christening instrumental music is on.";
+    removeAutoplayFallback();
+  } catch (error) {
+    if (error.name !== "NotAllowedError") {
+      console.error("Unable to play the christening music file.", error);
+      musicStatus.textContent = "Christening music could not play in this browser.";
+    }
+  } finally {
+    musicStartPending = false;
+  }
+}
+
+function startMusicAfterInteraction() {
+  void startMusic();
+}
+
 async function toggleMusic() {
   if (musicIsPlaying) {
     christeningMusic.pause();
     musicIsPlaying = false;
     updateMusicButtons();
     musicStatus.textContent = "Christening music off.";
+    removeAutoplayFallback();
     return;
   }
 
@@ -143,6 +174,7 @@ async function toggleMusic() {
     musicIsPlaying = true;
     updateMusicButtons();
     musicStatus.textContent = "Christening instrumental music is on.";
+    removeAutoplayFallback();
   } catch (error) {
     console.error("Unable to play the christening music file.", error);
     musicStatus.textContent = "Christening music could not play in this browser.";
@@ -150,6 +182,9 @@ async function toggleMusic() {
 }
 
 musicButtons.forEach((button) => button.addEventListener("click", toggleMusic));
+document.addEventListener("pointerdown", startMusicAfterInteraction);
+document.addEventListener("keydown", startMusicAfterInteraction);
+void startMusic();
 
 function setText(selector, value, fallback) {
   const element = $(selector);
@@ -160,15 +195,14 @@ function applyEventDetails() {
   setText("#event-time", eventDetails.time, "Time to be announced");
   setText("#hero-event-time", eventDetails.time, "Time to be announced");
   setText("#event-church", eventDetails.church, "Church details to follow");
-  setText("#event-address", eventDetails.time, "We look forward to sharing the location.");
+  setText("#event-address", eventDetails.address, "We look forward to sharing the location.");
   setText("#event-reception", eventDetails.reception, "Reception details to follow");
   setText("#event-reception-time", eventDetails.receptionTime, "Reception time to be announced");
-  setText("#parents-names", eventDetails.parents.join(" & "), "Rhion's parents");
-  setText("#godparents-names", eventDetails.godparents.join(", "), "Names to be announced");
-  setText("#special-guests", eventDetails.specialGuests.join(", "), "The people who make every day brighter.");
   setText("#location-copy", eventDetails.address
-    ? `Baptism: ${eventDetails.church || eventDetails.address} at ${eventDetails.time}. Reception: ${eventDetails.reception} at ${eventDetails.receptionTime}.`
+    ? `Baptism: ${eventDetails.church}, ${eventDetails.address} at ${eventDetails.time}. Reception: ${eventDetails.reception} at ${eventDetails.receptionTime}.`
     : "Church and reception locations will be shared as soon as they're confirmed.");
+  setText("#map-place-name", eventDetails.mapPlaceName, "Church details to follow");
+  setText("#map-coordinates", eventDetails.mapCoordinates, "");
 
   const dateElement = $("#event-date");
   const directions = $("#directions-link");
@@ -188,12 +222,12 @@ function applyEventDetails() {
     }
   }
 
-  if (eventDetails.address) {
-    const query = encodeURIComponent(eventDetails.address);
-    directions.href = `https://www.google.com/maps/search/?api=1&query=${query}`;
+  if (eventDetails.address && eventDetails.mapUrl && eventDetails.mapEmbedUrl) {
+    directions.href = eventDetails.mapUrl;
     directions.removeAttribute("aria-disabled");
     directions.removeAttribute("tabindex");
     directions.classList.remove("is-disabled");
+    $("#church-map").src = eventDetails.mapEmbedUrl;
   }
 }
 
@@ -243,13 +277,10 @@ if ("IntersectionObserver" in window) {
   revealElements.forEach((element) => element.classList.add("is-visible"));
 }
 
-const photoInput = $("#photo-upload");
 const galleryGrid = $("#gallery-grid");
-const galleryStatus = $("#gallery-status");
 const lightbox = $("#lightbox");
 const lightboxImage = $("#lightbox-image");
 const lightboxCaption = $("#lightbox-caption");
-const photoUrls = [];
 
 function showLightbox(src, caption) {
   lightboxImage.src = src;
@@ -263,55 +294,11 @@ $$(".gallery-photo", galleryGrid).forEach((card) => {
   const caption = $(".gallery-caption", card);
   card.addEventListener("click", () => showLightbox(image.src, caption.textContent));
 });
-
-function renderPhotos(files) {
-  const validFiles = files.filter((file) => file.type.startsWith("image/"));
-  const rejectedCount = files.length - validFiles.length;
-  if (validFiles.length === 0) {
-    galleryStatus.textContent = "Choose one or more image files to add to the gallery.";
-    return;
-  }
-
-  photoUrls.forEach((url) => URL.revokeObjectURL(url));
-  photoUrls.length = 0;
-  galleryGrid.replaceChildren();
-
-  validFiles.forEach((file, index) => {
-    const url = URL.createObjectURL(file);
-    photoUrls.push(url);
-    const caption = file.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ") || `Rhion's photo ${index + 1}`;
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = "gallery-photo";
-    card.setAttribute("aria-label", `Open photo: ${caption}`);
-
-    const image = document.createElement("img");
-    image.src = url;
-    image.alt = caption;
-    image.loading = "lazy";
-    image.decoding = "async";
-    const label = document.createElement("span");
-    label.className = "gallery-caption";
-    label.textContent = caption;
-    card.append(image, label);
-    card.addEventListener("click", () => showLightbox(url, caption));
-    galleryGrid.append(card);
-  });
-  galleryStatus.textContent = rejectedCount
-    ? `${rejectedCount} file${rejectedCount === 1 ? " was" : "s were"} skipped; choose image files only.`
-    : `${validFiles.length} photo${validFiles.length === 1 ? "" : "s"} added for this visit.`;
-}
-
-photoInput.addEventListener("change", () => renderPhotos([...photoInput.files]));
-$$("[data-upload-trigger]").forEach((button) => {
-  button.addEventListener("click", () => photoInput.click());
-});
 $(".lightbox-close").addEventListener("click", () => lightbox.close());
 lightbox.addEventListener("click", (event) => {
   if (event.target === lightbox) lightbox.close();
 });
 lightbox.addEventListener("close", () => { lightboxImage.removeAttribute("src"); });
-window.addEventListener("beforeunload", () => photoUrls.forEach((url) => URL.revokeObjectURL(url)));
 
 const memoryForm = $("#memory-form");
 const memoryList = $("#memory-list");
