@@ -362,7 +362,41 @@ memoryForm.addEventListener("submit", (event) => {
 const shootButton = $("#shoot-button");
 const scoreNumber = $("#score-number");
 const scoreMessage = $("#score-message");
+const scoreSection = $(".score-section");
+const shotHoop = $("#shot-hoop");
+const shotRim = $(".shot-rim", shotHoop);
 let score = 1;
+
+function launchBasketball() {
+  const sectionBounds = scoreSection.getBoundingClientRect();
+  const buttonBounds = shootButton.getBoundingClientRect();
+  const rimBounds = shotRim.getBoundingClientRect();
+  const startX = buttonBounds.left + buttonBounds.width / 2 - sectionBounds.left;
+  const startY = buttonBounds.top + buttonBounds.height / 2 - sectionBounds.top;
+  const endX = rimBounds.left + rimBounds.width / 2 - sectionBounds.left;
+  const endY = rimBounds.top + rimBounds.height / 2 - sectionBounds.top;
+  const arc = Math.max(90, Math.min(175, Math.abs(endY - startY) * .45 + 55));
+  const ball = document.createElement("span");
+  ball.className = "shooting-ball";
+  ball.setAttribute("aria-hidden", "true");
+  ball.style.setProperty("--shot-start-x", `${startX}px`);
+  ball.style.setProperty("--shot-start-y", `${startY}px`);
+  ball.style.setProperty("--shot-mid-x", `${(startX + endX) / 2}px`);
+  ball.style.setProperty("--shot-mid-y", `${(startY + endY) / 2 - arc}px`);
+  ball.style.setProperty("--shot-end-x", `${endX}px`);
+  ball.style.setProperty("--shot-end-y", `${endY}px`);
+  ball.style.setProperty("--shot-drop-y", `${endY + 34}px`);
+  ball.addEventListener("animationend", (event) => {
+    if (event.animationName !== "basketball-shot-flight") return;
+    ball.remove();
+    shotHoop.classList.remove("is-scored");
+    void shotHoop.offsetWidth;
+    shotHoop.classList.add("is-scored");
+    window.setTimeout(() => shotHoop.classList.remove("is-scored"), 500);
+  }, { once: true });
+  scoreSection.append(ball);
+}
+
 shootButton.addEventListener("click", () => {
   score += 2;
   scoreNumber.textContent = String(score).padStart(2, "0");
@@ -370,6 +404,7 @@ shootButton.addEventListener("click", () => {
   void scoreNumber.offsetWidth;
   scoreNumber.classList.add("shooting");
   scoreMessage.textContent = score === 3 ? "Nothing but blessings!" : "Another wish for Rhion's bright future!";
+  launchBasketball();
   launchConfetti(12);
 });
 
