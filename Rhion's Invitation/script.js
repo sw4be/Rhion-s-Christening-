@@ -198,9 +198,10 @@ function applyEventDetails() {
   setText("#event-address", eventDetails.address, "We look forward to sharing the location.");
   setText("#event-reception", eventDetails.reception, "Reception details to follow");
   setText("#event-reception-time", eventDetails.receptionTime, "Reception time to be announced");
-  setText("#location-copy", eventDetails.address
-    ? `Baptism: ${eventDetails.church}, ${eventDetails.address} at ${eventDetails.time}. Reception: ${eventDetails.reception} at ${eventDetails.receptionTime}.`
-    : "Church and reception locations will be shared as soon as they're confirmed.");
+  setText("#location-church", [eventDetails.church, eventDetails.address].filter(Boolean).join(", "), "Church details to follow");
+  setText("#location-church-time", eventDetails.time, "Time to be announced");
+  setText("#location-reception", eventDetails.reception, "Reception details to follow");
+  setText("#location-reception-time", eventDetails.receptionTime, "Reception time to be announced");
   setText("#map-place-name", eventDetails.mapPlaceName, "Church details to follow");
   setText("#map-coordinates", eventDetails.mapCoordinates, "");
 

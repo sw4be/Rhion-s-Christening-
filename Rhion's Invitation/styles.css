@@ -238,7 +238,6 @@ body.gate-active .skip-link { visibility: hidden; }
 .enter-button { min-width: 13.5rem; min-height: 3.65rem; box-shadow: 0 0 30px rgba(146,197,232,.21); text-transform: uppercase; letter-spacing: .12em; }
 .enter-button:hover { box-shadow: 0 0 40px rgba(146,197,232,.4); }
 .opening-note { margin: 2.2rem 0 0; color: rgba(255,255,255,.47); font-size: .53rem; font-weight: 700; letter-spacing: .22em; }
-.opening-music { position: absolute; z-index: 2; top: 1.5rem; right: var(--page-gutter); min-height: 2.8rem; padding-inline: 1rem; }
 .opening-index { position: absolute; z-index: 1; bottom: 1.6rem; left: var(--page-gutter); color: rgba(255,255,255,.53); font-size: .55rem; letter-spacing: .17em; }
 .opening-screen.is-leaving { animation: opening-exit .8s cubic-bezier(.68,0,.35,1) forwards; pointer-events: none; }
 .scroll-progress { position: fixed; z-index: 12; top: 0; left: 0; width: 100%; height: 2px; background: rgba(255,255,255,.12); }
@@ -809,6 +808,10 @@ body.dark-mode .gift-card { border-color: rgba(255,255,255,.12); background: lin
 }
 .location-copy h2 { font-size: clamp(2.5rem, 5vw, 4.4rem); }
 .location-copy > p:not(.eyebrow) { max-width: 400px; margin: 1.15rem 0 1.6rem; color: var(--muted); }
+.location-event-details { max-width: 400px; margin: 1.15rem 0 1.6rem; color: var(--muted); }
+.location-event-details p { display: grid; gap: .28rem; margin: 0 0 1.15rem; }
+.location-event-details strong { color: var(--navy); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; }
+body.dark-mode .location-event-details strong { color: #f3f5f7; }
 .is-disabled { opacity: .5; cursor: not-allowed; }
 .map-card {
   position: relative;
@@ -940,7 +943,7 @@ body.dark-mode .gift-card { border-color: rgba(255,255,255,.12); background: lin
   .opening-name { margin-top: 2rem; font-size: .65rem; letter-spacing: .2em; }
   .opening-kicker { gap: .45rem; font-size: .49rem; letter-spacing: .14em; }
   .opening-message { max-width: 20rem; margin: 1.15rem auto 1.5rem; font-size: 1.05rem; }
-  .opening-music { top: 5.2rem; right: 1rem; min-height: 2.4rem; padding-inline: .8rem; font-size: .61rem; }
+
   .opening-index { bottom: 1rem; left: 1rem; font-size: .48rem; }
   .hero { min-height: max(690px, 100svh); }
   .hero-content { margin-top: 1.6rem; }

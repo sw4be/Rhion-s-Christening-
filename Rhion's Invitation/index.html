@@ -48,9 +48,6 @@
       <button class="button button-gold enter-button" id="enter-invitation" type="button">Enter Invitation <span aria-hidden="true">→</span></button>
       <p class="opening-note">A DAY OF FAITH AND LOVE</p>
     </div>
-    <button class="music-toggle opening-music" id="music-toggle" type="button" aria-pressed="false" aria-label="Turn christening music on">
-      <span aria-hidden="true">♫</span><span class="music-label">Christening Music</span><span class="music-indicator" aria-hidden="true"></span>
-    </button>
     <span class="opening-index" aria-hidden="true">A DAY OF FAITH · LOVE · BLESSINGS</span>
   </section>
 
@@ -216,7 +213,7 @@
       <div class="gift-grid">
         <article class="gift-card reveal" tabindex="0"><span class="gift-icon" aria-hidden="true">♧</span><span class="gift-number">01</span><h3>Educational toys</h3><p>Little discoveries for curious minds.</p></article>
         <article class="gift-card reveal" tabindex="0"><span class="gift-icon" aria-hidden="true">▤</span><span class="gift-number">02</span><h3>Snacks</h3><p>A little treat for the family to enjoy.</p></article>
-        <article class="gift-card reveal" tabindex="0"><span class="gift-icon" aria-hidden="true">◇</span><span class="gift-number">03</span><h3>Baby clothes</h3><p>Comfy little looks for every new adventure.</p></article>
+        <article class="gift-card reveal" tabindex="0"><span class="gift-icon" aria-hidden="true">◇</span><span class="gift-number">03</span><h3>Baby clothes</h3><p>Comfy little looks for every new adventure.<br><br>Sizes: 9–12 months<br>12–18 months</p></article>
         <article class="gift-card reveal" tabindex="0"><span class="gift-icon" aria-hidden="true">♡</span><span class="gift-number">04</span><h3>Baby essentials</h3><p>Kleefant wipes<br>Huggies diapers (Large or XL)<br>Unilove baby bath</p></article>
         <article class="gift-card reveal" tabindex="0"><span class="gift-icon" aria-hidden="true">✧</span><span class="gift-number">05</span><h3>Monetary blessings</h3><p>A thoughtful gift toward his bright future.</p></article>
       </div>
@@ -274,7 +271,10 @@
       <div class="location-copy reveal">
         <p class="eyebrow eyebrow-dark">Find your way</p>
         <h2 id="location-title">We'll meet you <em>there.</em></h2>
-        <p id="location-copy">Baptism: Our Lady of Fatima Parish at 9:30 AM. Reception: Bacood, Brgy. 623, Makisig Street at 12:30 PM.</p>
+        <div class="location-event-details" id="location-copy">
+          <p><strong>Baptism</strong><span id="location-church"></span><span id="location-church-time"></span></p>
+          <p><strong>Reception</strong><span id="location-reception"></span><span id="location-reception-time"></span></p>
+        </div>
         <a class="button button-red is-disabled" id="directions-link" href="#location" aria-disabled="true" tabindex="-1">Get directions <span aria-hidden="true">↗</span></a>
       </div>
       <div class="map-card reveal">
